@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AppContext } from './useApp';
 import {
+  getCourseImage,
   initialCourses,
   initialGroups,
   initialPayments,
@@ -24,7 +25,12 @@ export function AppProvider({ children }) {
   );
   const [userCoins, setUserCoins] = useState(() => loadState('coddy_user_coins', 1250));
 
-  const [courses, setCourses] = useState(() => loadState('coddy_courses', initialCourses));
+  const [courses, setCourses] = useState(() =>
+    loadState('coddy_courses', initialCourses).map((c) => ({
+      ...c,
+      image: getCourseImage(c),
+    }))
+  );
   const [groups, setGroups] = useState(() => loadState('coddy_groups', initialGroups));
   const [students, setStudents] = useState(() => loadState('coddy_students', initialStudents));
   const [payments, setPayments] = useState(() => loadState('coddy_payments', initialPayments));

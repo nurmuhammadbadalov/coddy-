@@ -10,6 +10,7 @@ export const initialCourses = [
     coinReward: 250,
     mentor: 'Sardorbek Alimov',
     description: 'HTML, CSS, Tailwind, JavaScript, TypeScript va React/Next.js asosida real loyihalar yaratish.',
+    image: '/images/course-react.jpg',
     active: true,
     badge: 'Eng mashhur',
   },
@@ -24,6 +25,7 @@ export const initialCourses = [
     coinReward: 240,
     mentor: 'Jasur Karimov',
     description: 'Python, PostgreSQL, Django REST Framework, Docker va Telegram botlar ishlab chiqish.',
+    image: '/images/course-python.jpg',
     active: true,
     badge: 'Yangi qabul',
   },
@@ -38,6 +40,7 @@ export const initialCourses = [
     coinReward: 320,
     mentor: 'Azizbek Tursunov',
     description: 'React, Node.js, Express, MongoDB va mikroservis arxitekturasi bilan to‘liq web tizimlar.',
+    image: '/images/course-fullstack.svg',
     active: true,
     badge: 'Top tanlov',
   },
@@ -52,6 +55,7 @@ export const initialCourses = [
     coinReward: 180,
     mentor: 'Madina Rahmonova',
     description: 'Foydalanuvchi interfeysi, dizayn tizimlari, prototiplash va kuchli Behance portfolio.',
+    image: '/images/course-uiux.jpg',
     active: true,
     badge: 'Kreativ',
   },
@@ -66,6 +70,7 @@ export const initialCourses = [
     coinReward: 260,
     mentor: 'Bekzod Xolmatov',
     description: 'Bitta kod bazasi orqali Android va iOS uchun tezkor hamda chiroyli mobil ilovalar.',
+    image: '/images/course-flutter.svg',
     active: true,
     badge: 'Talab yuqori',
   },
@@ -80,6 +85,7 @@ export const initialCourses = [
     coinReward: 350,
     mentor: 'Dilshod Murodov',
     description: 'Python Data Analysis, Machine Learning, LLM integratsiyalari va amaliy AI modellar.',
+    image: '/images/course-ai.jpg',
     active: true,
     badge: 'Kelajak kasbi',
   },
@@ -437,4 +443,21 @@ export const mentorsList = [
 
 export const formatUZS = (num) => {
   return `${Number(num || 0).toLocaleString('uz-UZ')} so‘m`;
+};
+
+export const getCourseImage = (course) => {
+  if (course?.image) return course.image;
+  const title = (course?.title || '').toLowerCase();
+  if (title.includes('python') || title.includes('backend')) return '/images/course-python.jpg';
+  if (title.includes('fullstack') || title.includes('mern')) return '/images/course-fullstack.svg';
+  if (title.includes('ui/ux') || title.includes('dizayn') || course?.category === 'Dizayn') {
+    return '/images/course-uiux.jpg';
+  }
+  if (title.includes('flutter') || course?.category === 'Mobil') {
+    return '/images/course-flutter.svg';
+  }
+  if (title.includes('ai') || title.includes('data') || course?.category === 'AI & Data') {
+    return '/images/course-ai.jpg';
+  }
+  return '/images/course-react.jpg';
 };

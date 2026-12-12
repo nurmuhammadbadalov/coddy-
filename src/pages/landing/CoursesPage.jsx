@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '../../context/useApp';
-import { formatUZS } from '../../data/initialData';
+import { formatUZS, getCourseImage } from '../../data/initialData';
 import {
   BookIcon,
   CloseIcon,
@@ -202,7 +202,7 @@ export function CoursesPage() {
             style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}
           >
             <div className="course-cover">
-              <img src="/images/course-react.jpg" alt={course.title} />
+              <img src={getCourseImage(course)} alt={course.title} />
               <div className="course-cover-overlay">
                 <span className="badge badge-primary">{course.category}</span>
                 <span className="badge badge-accent">{course.badge || course.level}</span>

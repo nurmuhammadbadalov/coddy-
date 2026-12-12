@@ -200,8 +200,18 @@ export function CoinshopPage({ onOpenLogin }) {
 
       {/* Products Grid */}
       <div className="grid grid-4" style={{ marginBottom: 36 }}>
-        {filtered.map((product) => {
+        {filtered.map((product, idx) => {
           const canBuy = userCoins >= product.coins;
+          const cardGradients = [
+            'linear-gradient(135deg, rgba(99,102,241,0.28), rgba(56,189,248,0.18))',
+            'linear-gradient(135deg, rgba(16,185,129,0.28), rgba(6,182,212,0.18))',
+            'linear-gradient(135deg, rgba(245,158,11,0.28), rgba(239,68,68,0.16))',
+            'linear-gradient(135deg, rgba(168,85,247,0.28), rgba(236,72,153,0.18))',
+            'linear-gradient(135deg, rgba(14,165,233,0.28), rgba(79,70,229,0.18))',
+            'linear-gradient(135deg, rgba(236,72,153,0.26), rgba(245,158,11,0.18))',
+            'linear-gradient(135deg, rgba(59,130,246,0.28), rgba(16,185,129,0.18))',
+            'linear-gradient(135deg, rgba(251,191,36,0.28), rgba(139,92,246,0.18))',
+          ];
           return (
             <div
               key={product.id}
@@ -210,9 +220,10 @@ export function CoinshopPage({ onOpenLogin }) {
             >
               <div
                 style={{
-                  height: 118,
+                  height: 124,
                   borderRadius: 12,
-                  background: 'var(--bg-subtle)',
+                  background: cardGradients[idx % cardGradients.length],
+                  border: '1px solid var(--border)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
