@@ -10,6 +10,7 @@ import {
   LogOutIcon,
   MenuIcon,
   MoonIcon,
+  ReactAtomIcon,
   SunIcon,
   TagIcon,
   UsersIcon,
@@ -69,7 +70,9 @@ export function AdminLayout({
           }}
         >
           <div className="brand" onClick={() => onSelectTab('dashboard')}>
-            <div className="brand-mark">CC</div>
+            <div className="brand-mark">
+              <ReactAtomIcon size={22} className="react-spin" />
+            </div>
             <div>
               <span style={{ fontSize: 18 }}>CoddyCamp</span>
               <span className="brand-sub">Admin Panel</span>

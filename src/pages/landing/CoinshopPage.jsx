@@ -40,14 +40,13 @@ export function CoinshopPage({ onOpenLogin }) {
       <div
         className="card"
         style={{
-          padding: 26,
+          padding: 24,
           marginBottom: 28,
           background:
             'linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(79, 70, 229, 0.12))',
-          display: 'flex',
-          justifyContent: 'space-between',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
           alignItems: 'center',
-          flexWrap: 'wrap',
           gap: 20,
         }}
       >
@@ -60,6 +59,10 @@ export function CoinshopPage({ onOpenLogin }) {
             Darslarda topgan Coinlaringizni real IT gadjetlar, kiyimlar va vaucherlarga
             almashtiring.
           </p>
+        </div>
+
+        <div className="media-frame" style={{ height: 155 }}>
+          <img src="/images/coinshop-react.jpg" alt="CoddyCamp Coinshop" />
         </div>
 
         <div

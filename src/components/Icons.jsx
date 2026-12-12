@@ -205,3 +205,20 @@ export const CalendarIcon = ({ size = 16 }) => (
     <line x1="3" x2="21" y1="10" y2="10" />
   </svg>
 );
+
+export const ReactAtomIcon = ({ size = 20, className = '' }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="-11.5 -10.23174 23 20.46348"
+    fill="none"
+    className={className}
+  >
+    <circle cx="0" cy="0" r="2.05" fill="#38bdf8" />
+    <g stroke="#38bdf8" strokeWidth="1.15" fill="none">
+      <ellipse rx="11" ry="4.2" />
+      <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+      <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+    </g>
+  </svg>
+);

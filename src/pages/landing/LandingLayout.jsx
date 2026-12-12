@@ -10,6 +10,7 @@ import {
   MenuIcon,
   MoonIcon,
   PhoneIcon,
+  ReactAtomIcon,
   ShieldIcon,
   SparklesIcon,
   SunIcon,
@@ -62,10 +63,12 @@ export function LandingLayout({
       <header className="navbar">
         <div className="container navbar-inner">
           <div className="brand" onClick={() => onNavigate('home')}>
-            <div className="brand-mark">CC</div>
+            <div className="brand-mark">
+              <ReactAtomIcon size={22} className="react-spin" />
+            </div>
             <div>
               <span>CoddyCamp</span>
-              <span className="brand-sub">IT O‘quv Markazi</span>
+              <span className="brand-sub">React &amp; IT O‘quv Markazi</span>
             </div>
           </div>
 

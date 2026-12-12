@@ -8,7 +8,7 @@ import {
   CoinIcon,
   CopyIcon,
   GiftIcon,
-  SparklesIcon,
+  ReactAtomIcon,
   TagIcon,
   UsersIcon,
 } from '../../components/Icons';
@@ -40,12 +40,12 @@ export function HomePage({ onNavigate }) {
         <div className="hero-glow" />
         <div className="container hero-grid">
           <div>
-            <span className="badge badge-primary">
-              <SparklesIcon size={14} />
-              2026-yil qabul ochiq • Amaliy IT Akademiya
+            <span className="badge badge-accent">
+              <ReactAtomIcon size={15} className="react-spin" />
+              React.js &amp; Modern IT Akademiya • 2026
             </span>
             <h1 className="hero-title">
-              Kelajak IT kasbini <span className="gradient-text">CoddyCamp</span> bilan
+              React va zamonaviy IT kasbini <span className="gradient-text">CoddyCamp</span> bilan
               egallang
             </h1>
             <p
@@ -104,8 +104,42 @@ export function HomePage({ onNavigate }) {
             </div>
           </div>
 
-          {/* Right Promo & Code Showcase Card */}
-          <div className="card" style={{ padding: 24, boxShadow: 'var(--shadow-lg)' }}>
+          {/* Right Visual React Artwork + Promo Card */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div className="media-frame" style={{ height: 240, boxShadow: 'var(--shadow-lg)' }}>
+              <img
+                src="/images/hero-react.jpg"
+                alt="React.js va zamonaviy JSX dasturlash muhiti"
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  left: 14,
+                  bottom: 14,
+                  right: 14,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 10,
+                  padding: '9px 13px',
+                  borderRadius: 12,
+                  background: 'rgba(11, 15, 25, 0.78)',
+                  backdropFilter: 'blur(10px)',
+                  border: '1px solid rgba(255, 255, 255, 0.14)',
+                  color: '#f8fafc',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <ReactAtomIcon size={20} className="react-spin" />
+                  <span style={{ fontSize: 13, fontWeight: 700 }}>
+                    React 19 • TypeScript • Next.js
+                  </span>
+                </div>
+                <span className="badge badge-accent">Live Lab</span>
+              </div>
+            </div>
+
+            <div className="card" style={{ padding: 20, boxShadow: 'var(--shadow-md)' }}>
             <div
               style={{
                 display: 'flex',
@@ -186,6 +220,7 @@ export function HomePage({ onNavigate }) {
               </div>
             )}
           </div>
+          </div>
         </div>
       </section>
 
@@ -222,13 +257,16 @@ export function HomePage({ onNavigate }) {
             <div
               key={course.id}
               className="card card-hover"
-              style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}
+              style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span className="badge badge-primary">{course.category}</span>
-                <span className="badge badge-coin">
-                  <CoinIcon size={13} /> +{course.coinReward} Coin
-                </span>
+              <div className="course-cover">
+                <img src="/images/course-react.jpg" alt={course.title} />
+                <div className="course-cover-overlay">
+                  <span className="badge badge-primary">{course.category}</span>
+                  <span className="badge badge-coin">
+                    <CoinIcon size={13} /> +{course.coinReward} Coin
+                  </span>
+                </div>
               </div>
               <div>
                 <h3 style={{ margin: '0 0 6px', fontSize: 18, fontWeight: 700 }}>
@@ -304,19 +342,27 @@ export function HomePage({ onNavigate }) {
             </button>
           </div>
 
-          <div className="grid grid-2" style={{ gap: 14 }}>
-            <div className="card" style={{ padding: 16 }}>
-              <CheckIcon size={20} />
-              <div style={{ fontWeight: 700, marginTop: 8 }}>Amaliy Portfolio</div>
-              <div style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>
-                Kurs yakunida 4+ real loyiha GitHub’da
-              </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div className="media-frame" style={{ height: 190 }}>
+              <img
+                src="/images/coinshop-react.jpg"
+                alt="CoddyCamp Coinshop sovg'alari"
+              />
             </div>
-            <div className="card" style={{ padding: 16 }}>
-              <UsersIcon size={20} />
-              <div style={{ fontWeight: 700, marginTop: 8 }}>Kuchli Mentorlar</div>
-              <div style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>
-                Senior dasturchilardan jonli code-review
+            <div className="grid grid-2" style={{ gap: 12 }}>
+              <div className="card" style={{ padding: 14 }}>
+                <CheckIcon size={18} />
+                <div style={{ fontWeight: 700, marginTop: 6, fontSize: 14 }}>Amaliy Portfolio</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                  Kurs yakunida 4+ real loyiha GitHub’da
+                </div>
+              </div>
+              <div className="card" style={{ padding: 14 }}>
+                <UsersIcon size={18} />
+                <div style={{ fontWeight: 700, marginTop: 6, fontSize: 14 }}>Kuchli Mentorlar</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                  Senior dasturchilardan jonli code-review
+                </div>
               </div>
             </div>
           </div>

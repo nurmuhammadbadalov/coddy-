@@ -4,19 +4,27 @@ import { CheckIcon, InfoIcon, ShieldIcon, SparklesIcon, UsersIcon } from '../../
 export function AboutPage({ onNavigate }) {
   return (
     <div className="container" style={{ padding: '44px 20px' }}>
-      <div style={{ maxWidth: 760, marginBottom: 40 }}>
-        <span className="badge badge-primary" style={{ marginBottom: 10 }}>
-          <InfoIcon size={13} /> Akademiya haqida
-        </span>
-        <h1 style={{ margin: '0 0 14px', fontSize: 36, fontWeight: 800 }}>
-          Biz haqimizda — CoddyCamp IT O‘quv Markazi
-        </h1>
-        <p style={{ margin: 0, fontSize: 16, color: 'var(--text-secondary)' }}>
-          CoddyCamp 2021-yildan buyon O‘zbekistonda zamonaviy dasturlash, dizayn va sun’iy
-          intellekt sohalarida xalqaro darajadagi mutaxassislarni tayyorlab kelmoqda. Bizning
-          maqsadimiz — nazariya emas, 100% amaliy tajriba orqali bozorda talabgir IT
-          mutaxassislar yetishtirish.
-        </p>
+      <div className="grid grid-2" style={{ gap: 28, alignItems: 'center', marginBottom: 40 }}>
+        <div>
+          <span className="badge badge-primary" style={{ marginBottom: 10 }}>
+            <InfoIcon size={13} /> Akademiya haqida
+          </span>
+          <h1 style={{ margin: '0 0 14px', fontSize: 36, fontWeight: 800 }}>
+            Biz haqimizda — CoddyCamp IT O‘quv Markazi
+          </h1>
+          <p style={{ margin: 0, fontSize: 16, color: 'var(--text-secondary)' }}>
+            CoddyCamp 2021-yildan buyon O‘zbekistonda zamonaviy dasturlash, dizayn va sun’iy
+            intellekt sohalarida xalqaro darajadagi mutaxassislarni tayyorlab kelmoqda. Bizning
+            maqsadimiz — nazariya emas, 100% amaliy tajriba orqali bozorda talabgir IT
+            mutaxassislar yetishtirish.
+          </p>
+        </div>
+        <div className="media-frame" style={{ height: 260, boxShadow: 'var(--shadow-md)' }}>
+          <img
+            src="/images/campus-react.jpg"
+            alt="CoddyCamp zamonaviy IT coworking kampusi"
+          />
+        </div>
       </div>
 
       {/* Key Pillars */}

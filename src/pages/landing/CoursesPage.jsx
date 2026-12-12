@@ -5,6 +5,7 @@ import {
   BookIcon,
   CloseIcon,
   CoinIcon,
+  ReactAtomIcon,
   SearchIcon,
   SparklesIcon,
   TagIcon,
@@ -147,6 +148,37 @@ export function CoursesPage() {
         </div>
       )}
 
+      {/* React Visual Banner */}
+      <div
+        className="card"
+        style={{
+          padding: 22,
+          marginBottom: 24,
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gap: 22,
+          alignItems: 'center',
+          background:
+            'linear-gradient(135deg, rgba(56,189,248,0.12), rgba(99,102,241,0.12))',
+        }}
+      >
+        <div>
+          <span className="badge badge-accent" style={{ marginBottom: 10 }}>
+            <ReactAtomIcon size={14} className="react-spin" /> React &amp; Zamonaviy Stack
+          </span>
+          <h2 style={{ margin: '0 0 8px', fontSize: 22, fontWeight: 800 }}>
+            Har bir dars — real React va IT loyihalar asosida
+          </h2>
+          <p style={{ margin: 0, fontSize: 14, color: 'var(--text-secondary)' }}>
+            Amaliy komponent arxitekturasi, State Management, Backend API integratsiyasi va
+            deploy jarayonlarini bosqichma-bosqich o‘rganing.
+          </p>
+        </div>
+        <div className="media-frame" style={{ height: 175 }}>
+          <img src="/images/course-react.jpg" alt="React kurslar" />
+        </div>
+      </div>
+
       {/* Category Filter */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
         {categories.map((cat) => (
@@ -167,11 +199,14 @@ export function CoursesPage() {
           <div
             key={course.id}
             className="card card-hover"
-            style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}
+            style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="badge badge-primary">{course.category}</span>
-              <span className="badge badge-accent">{course.badge || course.level}</span>
+            <div className="course-cover">
+              <img src="/images/course-react.jpg" alt={course.title} />
+              <div className="course-cover-overlay">
+                <span className="badge badge-primary">{course.category}</span>
+                <span className="badge badge-accent">{course.badge || course.level}</span>
+              </div>
             </div>
 
             <div>
